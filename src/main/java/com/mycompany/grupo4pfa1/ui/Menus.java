@@ -1,5 +1,6 @@
 package com.mycompany.grupo4pfa1.ui;
 
+import com.mycompany.grupo4pfa1.estructuras.arboles.ArbolExpedientes;
 import com.mycompany.grupo4pfa1.servicio.GestionAbandono;
 import com.mycompany.grupo4pfa1.servicio.GestorAtencion;
 import com.mycompany.grupo4pfa1.servicio.GestorCitas;
@@ -9,6 +10,7 @@ import com.mycompany.grupo4pfa1.servicio.GestorCitas;
  * a la pantalla que le corresponde.
  *
  * @author Daniela Villegas
+ * @author Jonathan Umaña Rivera (opciones del Avance 3)
  */
 public class Menus {
 
@@ -26,6 +28,12 @@ public class Menus {
     private PantallaExpedientes pantallaExpedientes = new PantallaExpedientes(consola, gestorCitas);
     private PantallaAyuda pantallaAyuda = new PantallaAyuda();
 
+    // Avance 3: Expediente Único de Pacientes con Árbol Binario de Búsqueda.
+    private ArbolExpedientes arbolExpedientes = new ArbolExpedientes();
+    private PantallaCargaExpedientes pantallaCarga = new PantallaCargaExpedientes(consola, arbolExpedientes);
+    private PantallaArbolExpedientes pantallaArbol = new PantallaArbolExpedientes(consola, arbolExpedientes);
+    private PantallaBI pantallaBI = new PantallaBI(consola, arbolExpedientes);
+
     /**
      * Da la bienvenida y muestra el menú principal hasta que el usuario elija Salir.
      */
@@ -33,13 +41,16 @@ public class Menus {
         System.out.println("Bienvenido (a) al sistema de atencion de pacientes del hospital \"Su Salud\"");
 
         String opcion = "";
-        while (!opcion.equals("5")) {
+        while (!opcion.equals("8")) {
             System.out.println("\n===== MENU PRINCIPAL =====");
             System.out.println("1. Gestionar Llegada de Pacientes");
             System.out.println("2. Consulta de Bitacora de Citas del dia");
             System.out.println("3. Consulta de Expediente unico de Pacientes");
-            System.out.println("4. Ayuda");
-            System.out.println("5. Salir");
+            System.out.println("4. Cargar Expediente desde Archivo");
+            System.out.println("5. Consulta de Expedientes del Arbol (ABB)");
+            System.out.println("6. Modulo de Inteligencia Empresarial (BI)");
+            System.out.println("7. Ayuda");
+            System.out.println("8. Salir");
             opcion = consola.leerTexto("Seleccione una opcion: ");
 
             if (opcion.equals("1")) {
@@ -49,8 +60,14 @@ public class Menus {
             } else if (opcion.equals("3")) {
                 pantallaExpedientes.consultarExpedientes();
             } else if (opcion.equals("4")) {
-                pantallaAyuda.mostrarAyuda();
+                pantallaCarga.cargar();
             } else if (opcion.equals("5")) {
+                pantallaArbol.consultar();
+            } else if (opcion.equals("6")) {
+                pantallaBI.menuBI();
+            } else if (opcion.equals("7")) {
+                pantallaAyuda.mostrarAyuda();
+            } else if (opcion.equals("8")) {
                 System.out.println("Saliendo del sistema...");
             } else {
                 System.out.println("Opcion invalida.");
