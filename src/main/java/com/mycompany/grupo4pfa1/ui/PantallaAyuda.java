@@ -5,11 +5,12 @@ package com.mycompany.grupo4pfa1.ui;
  * desarrollaron la solución.
  *
  * @author Mathias Solan
+ * @author Jonathan Umaña Rivera (versión del Avance 3)
  */
 public class PantallaAyuda {
 
     /** N se incrementa con cada avance interno del desarrollo. */
-    public static final String VERSION = "Avance 2 V 2.0.1";
+    public static final String VERSION = "Avance 3 V 3.0.1";
 
     /**
      * Muestra la versión y los integrantes que serán evaluados.
