@@ -1,0 +1,16 @@
+relationship c5d06ad4-c4e8-4083-9f4f-ba6bea29c028
+	crossFilteringBehavior: bothDirections
+	fromColumn: Citas.Cedula
+	toColumn: Expedientes.Cedula
+
+relationship ddb5df61-9f7b-4909-8465-75a22d3eae87
+	crossFilteringBehavior: bothDirections
+	fromColumn: Medicamentos.Cedula
+	toColumn: Expedientes.Cedula
+
+relationship 7e535224-fc92-4272-b9e1-d181b56a562a
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: Tratamientos.Cedula
+	toColumn: Expedientes.Cedula
+

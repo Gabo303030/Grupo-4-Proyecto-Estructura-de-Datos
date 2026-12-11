@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v0023ddf0d6bf04f14d",
+  "position": {
+    "x": 20,
+    "y": 460,
+    "z": 3000,
+    "height": 110,
+    "width": 240
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Expedientes"
+                    }
+                  },
+                  "Property": "Pacientes en polifarmacia"
+                }
+              },
+              "queryRef": "Expedientes.Pacientes en polifarmacia"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5f69afa5cb693a934cba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Expedientes"
+              }
+            },
+            "Property": "Pacientes en polifarmacia"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

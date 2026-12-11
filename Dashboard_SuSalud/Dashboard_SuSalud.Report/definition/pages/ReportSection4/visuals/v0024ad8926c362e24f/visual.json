@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v0024ad8926c362e24f",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 680,
+    "width": 700
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tratamientos"
+                    }
+                  },
+                  "Property": "Diagnostico"
+                }
+              },
+              "queryRef": "Tratamientos.Diagnostico",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tratamientos"
+                    }
+                  },
+                  "Property": "Medicamento"
+                }
+              },
+              "queryRef": "Tratamientos.Medicamento",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Expedientes"
+                    }
+                  },
+                  "Property": "Tratamientos"
+                }
+              },
+              "queryRef": "Expedientes.Tratamientos"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tratamiento por diagnóstico (medicamento recetado en la misma cita)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c79a42f3c6c75d3c1ce0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tratamientos"
+              }
+            },
+            "Property": "Diagnostico"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fa23287be80b5ad58d77",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tratamientos"
+              }
+            },
+            "Property": "Medicamento"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2cda60decd4af41bde48",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Expedientes"
+              }
+            },
+            "Property": "Tratamientos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

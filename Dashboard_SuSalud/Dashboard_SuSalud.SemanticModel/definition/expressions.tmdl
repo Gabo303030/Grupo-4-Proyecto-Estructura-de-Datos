@@ -1,0 +1,30 @@
+expression CarpetaDatos = "C:\Users\Jonathan UR\SuSalud_BI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bca34f2d-845f-4c4b-9949-79587d00cb4b
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression fnLeerCSV =
+		(archivo as text) as table =>
+		let
+		    Origen = Csv.Document(
+		        File.Contents(CarpetaDatos & "\" & archivo),
+		        [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+		    ),
+		    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		    SinBOM = Table.TransformColumnNames(Encabezados, each Text.Replace(_, Character.FromNumber(65279), ""))
+		in
+		    SinBOM
+	lineageTag: 21ab80ce-1a61-4fc4-b943-2872ca704739
+
+	annotation PBI_ResultType = Function
+
+expression fnFecha =
+		(valor as nullable text) as nullable datetime =>
+		    if valor = null or valor = "" then null
+		    else DateTime.FromText(valor, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"])
+	lineageTag: 18dc0812-a207-47e1-8a17-29c0eb771ac7
+
+	annotation PBI_ResultType = Function
+

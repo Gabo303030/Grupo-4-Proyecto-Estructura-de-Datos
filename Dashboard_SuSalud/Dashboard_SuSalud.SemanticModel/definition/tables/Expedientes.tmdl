@@ -1,0 +1,124 @@
+table Expedientes
+	lineageTag: 48557416-a4d0-4f1b-ad7e-4bcb272cbe52
+
+	measure Pacientes = COUNTROWS ( Expedientes )
+		formatString: 0
+		lineageTag: 65337c2b-fe21-4c2f-acce-10082ff447a4
+
+	measure 'Citas atendidas' = COUNTROWS ( Citas )
+		formatString: 0
+		lineageTag: 654681aa-20fb-4a2f-93a1-cb6397b4819b
+
+	measure 'Medicamentos recetados' = COUNTROWS ( Medicamentos )
+		formatString: 0
+		lineageTag: 8d7cdd62-c33f-49e2-a19e-cb1f364f934e
+
+	measure 'Pacientes recurrentes' = CALCULATE ( [Pacientes], Expedientes[CantidadCitas] >= 2 )
+		formatString: 0
+		lineageTag: 31424302-2959-44f5-8b1d-cd2c276ebdb6
+
+	measure '% recurrentes' = DIVIDE ( [Pacientes recurrentes], [Pacientes] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 840f30c9-8ab9-4d34-a0b0-0500fcc41add
+
+	measure 'Edad promedio' = AVERAGE ( Expedientes[Edad] )
+		formatString: 0.0
+		lineageTag: bdea05a0-cdc6-4b0d-8262-38ef6d10f72e
+
+	measure 'Pacientes en polifarmacia' = CALCULATE ( [Pacientes], Expedientes[CantidadMedicamentos] >= 3 )
+		formatString: 0
+		lineageTag: 6cc6a54b-2b89-4e26-9256-3bf27f15af01
+
+	measure 'Promedio citas por paciente' = DIVIDE ( [Citas atendidas], [Pacientes] )
+		formatString: 0.00
+		lineageTag: bc0b1fcc-0b37-4592-941b-ed8f8e704068
+
+	measure Tratamientos = COUNTROWS ( Tratamientos )
+		formatString: 0
+		lineageTag: d412ffee-2fd1-4a3e-93fb-cbb693a5b629
+
+	measure 'Última actualización' = "Datos exportados del ABB: " & FORMAT ( MAX ( Info[FechaExportacion] ), "dd/MM/yyyy HH:mm" )
+		lineageTag: cee299fe-6780-4fda-a4bb-3b170b0714cb
+
+	column Cedula
+		dataType: string
+		lineageTag: 6dc092b3-f233-463f-8856-4838afa7162e
+		summarizeBy: none
+		sourceColumn: Cedula
+
+		annotation SummarizationSetBy = User
+
+	column Nombre
+		dataType: string
+		lineageTag: 2f32aca2-00d9-498b-bb16-865bfbba1d19
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = User
+
+	column Edad
+		dataType: int64
+		formatString: 0
+		lineageTag: f277ed2c-9781-4fc3-875d-a2fb361305e5
+		summarizeBy: none
+		sourceColumn: Edad
+
+		annotation SummarizationSetBy = User
+
+	column Genero
+		dataType: string
+		lineageTag: 7fbedbb5-96e6-4331-9565-3ae5f82c20b6
+		summarizeBy: none
+		sourceColumn: Genero
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: eeff7764-e179-486a-8310-30fcad5118ca
+		summarizeBy: none
+		sourceColumn: Segmento
+		sortByColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	column CantidadCitas
+		dataType: int64
+		formatString: 0
+		lineageTag: 80aa9d01-451f-454e-a6b7-60a634a7dfd8
+		summarizeBy: none
+		sourceColumn: CantidadCitas
+
+		annotation SummarizationSetBy = User
+
+	column CantidadMedicamentos
+		dataType: int64
+		formatString: 0
+		lineageTag: 49e6bf6a-3593-4e11-83d2-452abd99bdf7
+		summarizeBy: none
+		sourceColumn: CantidadMedicamentos
+
+		annotation SummarizationSetBy = User
+
+	column OrdenSegmento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f881d634-c5ff-46df-8879-186136098b74
+		summarizeBy: none
+		sourceColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	partition Expedientes = m
+		mode: import
+		source =
+				let
+				    Fuente = fnLeerCSV("expedientes.csv"),
+				    Tipos = Table.TransformColumnTypes(Fuente, {{"Cedula", type text}, {"Nombre", type text}, {"Edad", Int64.Type}, {"Genero", type text}, {"Segmento", type text}, {"CantidadCitas", Int64.Type}, {"CantidadMedicamentos", Int64.Type}}),
+				    Orden = Table.AddColumn(Tipos, "OrdenSegmento", each if [Segmento] = "Menores de Edad" then 1 else if [Segmento] = "Adultos" then 2 else 3, Int64.Type)
+				in
+				    Orden
+
+	annotation PBI_ResultType = Table
+

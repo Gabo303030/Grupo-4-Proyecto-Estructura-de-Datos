@@ -1,0 +1,10 @@
+{
+  "name": "Su Salud - Grupo 4",
+  "dataColors": ["#1F6FB2", "#2E7D32", "#F9A825", "#C62828", "#6A1B9A", "#00838F", "#EF6C00", "#5D4037"],
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#C62828",
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#1F6FB2"
+}

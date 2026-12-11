@@ -1,0 +1,18 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Expedientes","Citas","Medicamentos","Info","Tratamientos","CarpetaDatos","fnLeerCSV","fnFecha"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Expedientes
+ref table Citas
+ref table Medicamentos
+ref table Info
+ref table Tratamientos
+

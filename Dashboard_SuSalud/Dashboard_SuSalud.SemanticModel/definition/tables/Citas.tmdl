@@ -1,0 +1,85 @@
+table Citas
+	lineageTag: b63bd0d0-a6f8-4cae-b61f-33d421aed4c5
+
+	column Cedula
+		dataType: string
+		lineageTag: 82b8c005-5dcc-495c-bbd2-1ae401128055
+		summarizeBy: none
+		sourceColumn: Cedula
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63231f3e-4326-437d-97b4-c4557eb9e563
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1100633d-544e-4dcd-a87b-1da6aa00b2b7
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = User
+
+	column Medico
+		dataType: string
+		lineageTag: 289d65b6-2a24-4f57-b2e2-85750a85dc51
+		summarizeBy: none
+		sourceColumn: Medico
+
+		annotation SummarizationSetBy = User
+
+	column Diagnostico
+		dataType: string
+		lineageTag: ada1d4f3-3461-4b50-836c-5d961244741e
+		summarizeBy: none
+		sourceColumn: Diagnostico
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: 1308239b-6440-4925-a4e6-0407858d7bfe
+		summarizeBy: none
+		sourceColumn: Segmento
+		sortByColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	column Genero
+		dataType: string
+		lineageTag: 945830b0-6100-4a14-98e8-a1f8b4581d1f
+		summarizeBy: none
+		sourceColumn: Genero
+
+		annotation SummarizationSetBy = User
+
+	column OrdenSegmento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 588142f2-8dac-45d5-93f2-632b0c2ab644
+		summarizeBy: none
+		sourceColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	partition Citas = m
+		mode: import
+		source =
+				let
+				    Fuente = fnLeerCSV("citas.csv"),
+				    Tipos = Table.TransformColumnTypes(Fuente, {{"Cedula", type text}, {"Anio", Int64.Type}, {"Medico", type text}, {"Diagnostico", type text}, {"Segmento", type text}, {"Genero", type text}}),
+				    Fechas = Table.TransformColumns(Tipos, {{"Fecha", fnFecha, type datetime}}),
+				    Orden = Table.AddColumn(Fechas, "OrdenSegmento", each if [Segmento] = "Menores de Edad" then 1 else if [Segmento] = "Adultos" then 2 else 3, Int64.Type)
+				in
+				    Orden
+
+	annotation PBI_ResultType = Table
+

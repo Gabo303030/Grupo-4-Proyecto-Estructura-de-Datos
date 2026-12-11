@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_SuSalud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0d8b6f8-0485-4de1-8475-54c1af93b618"
+  }
+}

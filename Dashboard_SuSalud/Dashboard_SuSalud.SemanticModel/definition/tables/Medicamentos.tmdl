@@ -1,0 +1,69 @@
+table Medicamentos
+	lineageTag: 8b322751-3205-48b4-b47a-d4863a89f370
+
+	column Cedula
+		dataType: string
+		lineageTag: 04c4ceab-16c5-4886-a4db-c4f1e48819d4
+		summarizeBy: none
+		sourceColumn: Cedula
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: be587a22-a97a-4cbb-8751-cae4d87b76b8
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1442387c-a1c7-48e2-9176-68ab8cc52121
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = User
+
+	column Medicamento
+		dataType: string
+		lineageTag: c5a4845b-8a46-4a46-bdb3-02466a75a3b3
+		summarizeBy: none
+		sourceColumn: Medicamento
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: 0ffd05b1-1320-43bc-bbf6-fda311cfdbd3
+		summarizeBy: none
+		sourceColumn: Segmento
+		sortByColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	column OrdenSegmento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a767fb06-df58-4078-8728-54c885f32ada
+		summarizeBy: none
+		sourceColumn: OrdenSegmento
+
+		annotation SummarizationSetBy = User
+
+	partition Medicamentos = m
+		mode: import
+		source =
+				let
+				    Fuente = fnLeerCSV("medicamentos.csv"),
+				    Tipos = Table.TransformColumnTypes(Fuente, {{"Cedula", type text}, {"Anio", Int64.Type}, {"Medicamento", type text}, {"Segmento", type text}}),
+				    Fechas = Table.TransformColumns(Tipos, {{"Fecha", fnFecha, type datetime}}),
+				    Orden = Table.AddColumn(Fechas, "OrdenSegmento", each if [Segmento] = "Menores de Edad" then 1 else if [Segmento] = "Adultos" then 2 else 3, Int64.Type)
+				in
+				    Orden
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,69 @@
+table Tratamientos
+	lineageTag: a8e47ada-8b74-4348-af4c-0aea4284d77d
+
+	column Cedula
+		dataType: string
+		lineageTag: 98174918-e1a3-4e1e-8bb6-57311c57686b
+		summarizeBy: none
+		sourceColumn: Cedula
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d5c35fd2-9943-4487-a616-56a1951feae1
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+	column Diagnostico
+		dataType: string
+		lineageTag: 994d285c-2435-49a1-a9bf-187467cb28bf
+		summarizeBy: none
+		sourceColumn: Diagnostico
+
+		annotation SummarizationSetBy = User
+
+	column Medico
+		dataType: string
+		lineageTag: cb529dd6-64dc-498b-ab3b-c0dc38dd07ae
+		summarizeBy: none
+		sourceColumn: Medico
+
+		annotation SummarizationSetBy = User
+
+	column Medicamento
+		dataType: string
+		lineageTag: 341c326a-e078-448f-90ee-8b33b45bf930
+		summarizeBy: none
+		sourceColumn: Medicamento
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: 89798605-6743-4252-a33b-c40788eb1238
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = User
+
+	partition Tratamientos = m
+		mode: import
+		source =
+				let
+				    Citas = fnLeerCSV("citas.csv"),
+				    Meds = fnLeerCSV("medicamentos.csv"),
+				    Unidos = Table.NestedJoin(Citas, {"Cedula", "Fecha"}, Meds, {"Cedula", "Fecha"}, "Receta", JoinKind.LeftOuter),
+				    Expandido = Table.ExpandTableColumn(Unidos, "Receta", {"Medicamento"}, {"Medicamento"}),
+				    SinVacios = Table.ReplaceValue(Expandido, null, "(SIN MEDICAMENTO)", Replacer.ReplaceValue, {"Medicamento"}),
+				    Columnas = Table.SelectColumns(SinVacios, {"Cedula", "Fecha", "Diagnostico", "Medico", "Medicamento", "Segmento"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"Cedula", type text}, {"Diagnostico", type text}, {"Medico", type text}, {"Medicamento", type text}, {"Segmento", type text}}),
+				    Fechas = Table.TransformColumns(Tipos, {{"Fecha", fnFecha, type datetime}})
+				in
+				    Fechas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+table Info
+	lineageTag: 767ed39e-adba-43e7-b1f4-1edb28ff72fe
+
+	column FechaExportacion
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 793f87bb-5f36-419a-bf0e-73b1324f901a
+		summarizeBy: none
+		sourceColumn: FechaExportacion
+
+		annotation SummarizationSetBy = User
+
+	column Origen
+		dataType: string
+		lineageTag: 6ec1ca5a-b014-4d75-9701-e638707ffb99
+		summarizeBy: none
+		sourceColumn: Origen
+
+		annotation SummarizationSetBy = User
+
+	partition Info = m
+		mode: import
+		source =
+				let
+				    Fuente = fnLeerCSV("info.csv"),
+				    Tipos = Table.TransformColumnTypes(Fuente, {{"Origen", type text}}),
+				    Fechas = Table.TransformColumns(Tipos, {{"FechaExportacion", fnFecha, type datetime}})
+				in
+				    Fechas
+
+	annotation PBI_ResultType = Table
+
