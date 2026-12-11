@@ -1,6 +1,6 @@
 # Grupo 4 - Proyecto Final Estructuras de Datos (SC-304)
 
-MVP del hospital **"Su Salud"** en Java (Apache NetBeans, proyecto Maven). Versión actual: **Avance 2 V 2.0.1**.
+MVP del hospital **"Su Salud"** en Java (Apache NetBeans, proyecto Maven). Versión actual: **Avance 3 V 3.0.1**.
 
 ## Integrantes
 
@@ -26,6 +26,25 @@ MVP del hospital **"Su Salud"** en Java (Apache NetBeans, proyecto Maven). Versi
 - Atender Paciente continúa con la cita: expediente (nuevo o existente), datos de la cita y medicamentos.
 - Consulta de Bitácora de Citas del día (verde / amarillo / rojo según el tiempo de espera).
 - Consulta de Expediente Único de Pacientes (navegación Siguiente / Anterior).
+
+## Avance 3: Expediente con Árbol Binario de Búsqueda y módulo de BI
+
+El Avance 2 sigue funcionando igual. Se agregan tres opciones al menú principal:
+
+- **4. Cargar Expediente desde Archivo:** lee el archivo JSON del profesor (`expedientes.json`, en la carpeta del proyecto) y construye un **Árbol Binario de Búsqueda** ordenado por cédula. Cada nodo guarda los datos generales del paciente y sus listas internas del Avance 2 (histórico de citas e histórico de medicamentos, Listas Simples Circulares). La lectura es tolerante: si el archivo tiene un error menor (por ejemplo, falta una coma entre dos pacientes) lo informa como advertencia y sigue.
+- **5. Consulta de Expedientes del Árbol (ABB):** lista los expedientes en inorden y muestra el detalle de uno por cédula.
+- **6. Módulo de Inteligencia Empresarial (BI):**
+  1. Análisis de enfermedades más frecuentes.
+  2. Segmentación de pacientes (menores de 18, adultos de 18 a 64, adultos mayores de 65 o más).
+  3. Detección de patrones (consulta con 1 a 4 parámetros: rango de edad, diagnóstico, género y medicamento).
+  4. **Propuesta de Valor - Tablero para la dirección médica:** indicadores generales, principales padecimientos por segmento de edad, alerta de polifarmacia (3 o más medicamentos), carga de trabajo por médico y exportación de los datos del árbol a CSV para un dashboard de Power BI.
+
+| Uso en el proyecto | Clase del profesor (padre) | Nodo | Clase hija del grupo |
+|---|---|---|---|
+| Expediente Único con ABB | `ArbolBinario` | `arboles.Nodo` (Expediente) | `ArbolExpedientes` |
+| Conteos de los reportes de BI | `ListaSimple` | `conteos.Nodo` (Conteo) | `ListaConteos` |
+
+No se usan arreglos ni estructuras de las librerías de Java: el JSON se lee carácter por carácter y los reportes recorren el árbol con un recorrido inorden recursivo.
 
 ## Estructuras de datos: clases del profesor y herencia
 
